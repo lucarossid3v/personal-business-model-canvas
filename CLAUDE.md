@@ -1,0 +1,39 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Progetto
+
+Prototipo di web app interattiva basata sul **Personal Business Model Canvas** (`_refs/Personal_Business_Model_Canvas.pdf`). Interfaccia e contenuti in **italiano**. Frontend puro (nessun backend): Vite + React + TypeScript + Tailwind v4, hosting statico (GitHub Pages, `base: './'`). Dati solo in localStorage (`pbmc:canvas`) con import/export JSON.
+
+Spec e test di accettazione: `docs/spec.md` (fonte: `docs/spec.json`). Sviluppo a fasi: F1 scaffold, blocchi, editor, autosave; F2 vista d'insieme e import/export JSON; F3 export PDF.
+
+## Comandi
+
+- `npm run dev` / `npm run build` (tsc + vite) / `npm run lint` (oxlint)
+- I testi guida dei blocchi vivono in `src/data/blocks.ts` (traduzione italiana del PDF).
+- Mai perdere il lavoro dell'utente: azioni distruttive (azzera, import che sovrascrive) vanno sempre confermate.
+
+## Canvas: i 9 blocchi
+
+Il PDF è la fonte di verità per struttura e testi guida. Nomi inglesi (BMC) → blocco:
+
+- Who Helps You (Key Partners)
+- What You Do (Key Activities)
+- Who You Are / What You Have (Key Resources)
+- How You Help (Value Provided)
+- How You Interact (Customer Relationships)
+- How They Know You / How You Deliver (Channels)
+- Who You Help (Customers)
+- What You Give (Costs)
+- What You Get (Revenue and Benefits)
+
+Layout originale: 5 colonne in alto (Partners | Activities + Resources | Value | Relationships + Channels | Customers), 2 blocchi in basso (Costs, Revenue).
+
+## Licenza
+
+Il canvas è un'opera derivata di BusinessModelYou.com, licenza **CC BY-SA 3.0**. Mantieni l'attribuzione nell'app e rilascia le derivate con la stessa licenza.
+
+## Git
+
+Usa git flow (`main`, `develop`, `feature/*`).
