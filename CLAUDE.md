@@ -11,7 +11,7 @@ Spec e test di accettazione: `docs/spec.md` (fonte: `docs/spec.json`). Sviluppo 
 ## Comandi
 
 - `npm run dev` / `npm run build` (tsc + vite) / `npm run lint` (oxlint)
-- I testi guida dei blocchi vivono in `src/data/blocks.ts` (traduzione italiana del PDF).
+- I testi guida dei blocchi vivono in `src/data/blocks.ts` (testi dall'adattamento italiano ufficiale in `_refs/Personal Business Model Canvas.dotx`; non riscriverli a mano).
 - Export PDF = stampa CSS del browser: i fogli `PrintCanvas`/`PrintLinear` sono sempre montati fuori schermo per misurare il testo (font adattato 10→6pt per cella). Se cambi la struttura delle celle, ricontrolla l'adattamento e l'avviso di trabocco in `App.tsx`.
 - Deploy: GitHub Pages, parte da solo al push su `main` (`.github/workflows/deploy.yml`), quindi si pubblica con una release git flow. URL: https://lucarossid3v.github.io/personal-business-model-canvas/
 - Mai perdere il lavoro dell'utente: azioni distruttive (azzera, import che sovrascrive) vanno sempre confermate.
