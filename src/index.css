@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+}
+
+/* Vista d'insieme: sotto lg una colonna, da lg la disposizione del PDF originale. */
+.canvas-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .canvas-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: 1fr 1fr auto;
+    grid-template-areas:
+      'partners activities value relationships customers'
+      'partners resources value channels customers'
+      'costs costs costs revenue revenue';
+  }
+  .canvas-grid > * {
+    grid-area: var(--area);
+  }
+}
+
+/* ---------- Stampa / export PDF ---------- */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+@page linear {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+/* A schermo i fogli esistono (servono per misurare il testo) ma restano fuori vista. */
+.print-sheet {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  background: #fff;
+  color: #000;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+.print-grid-sheet {
+  width: 281mm;
+  height: 193mm;
+  display: flex;
+  flex-direction: column;
+}
+.print-linear-sheet {
+  display: none;
+  width: 182mm;
+}
+.print-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 11mm;
+}
+.print-name { font-size: 11pt; font-weight: 600; }
+.print-title { font-size: 17pt; font-weight: 700; }
+.print-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-areas:
+    'partners activities value relationships customers'
+    'partners resources value channels customers'
+    'costs costs costs revenue revenue';
+  border: 0.6mm solid #000;
+}
+.print-cell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 1.5mm 2mm;
+  border: 0.2mm solid #000;
+}
+.print-cell h3 { font-size: 8.5pt; font-weight: 700; line-height: 1.15; margin-bottom: 1mm; }
+.print-cell h3 small { font-weight: 400; color: #444; }
+.print-cell-body { flex: 1; min-height: 0; overflow: hidden; overflow-wrap: anywhere; }
+.print-foot { height: 5mm; padding-top: 1mm; font-size: 6.5pt; color: #444; }
+
+/* Markdown del PDF: dimensioni in em, così scalano con il font adattato alla cella. */
+.print-md { line-height: 1.25; }
+.print-md p { margin: 0 0 0.35em; }
+.print-md ul { list-style: disc; padding-left: 1.2em; margin: 0 0 0.35em; }
+.print-md ol { list-style: decimal; padding-left: 1.3em; margin: 0 0 0.35em; }
+.print-md h1, .print-md h2, .print-md h3, .print-md h4 { font-size: 1em; font-weight: 700; margin: 0.2em 0; }
+.print-md strong { font-weight: 700; }
+.print-md em { font-style: italic; }
+.print-md code { font-family: ui-monospace, monospace; font-size: 0.95em; }
+.print-md blockquote { border-left: 0.5mm solid #888; padding-left: 0.8em; margin: 0 0 0.35em; }
+
+.print-linear-sheet h1 { font-size: 20pt; font-weight: 700; }
+.print-linear-name { font-size: 12pt; margin-bottom: 4mm; }
+.print-linear-block { margin-bottom: 3.5mm; break-inside: auto; }
+.print-linear-block h2 { font-size: 13pt; font-weight: 700; break-after: avoid; margin-bottom: 1.5mm; }
+.print-linear-block h2 small { font-size: 9pt; font-weight: 400; color: #444; }
+.print-linear-block .print-md { font-size: 10.5pt; }
+.print-empty { color: #888; }
+.print-linear-foot { margin-top: 4mm; font-size: 8pt; color: #444; }
+
+@media print {
+  html, body { background: #fff !important; }
+  .app-ui { display: none !important; }
+  .print-sheet {
+    position: static;
+    left: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  [data-print='grid'] .print-linear-sheet { display: none; }
+  [data-print='linear'] .print-grid-sheet { display: none; }
+  [data-print='linear'] .print-linear-sheet { display: block; page: linear; width: auto; }
+  [data-print='grid'] .print-grid-sheet { break-after: avoid; }
+}
