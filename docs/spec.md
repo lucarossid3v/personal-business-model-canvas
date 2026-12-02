@@ -31,6 +31,7 @@ Il proprietario e alcuni amici partecipanti a un corso interno; computer e telef
 | 11 | Interfaccia e testi in italiano, con attribuzione CC BY-SA 3.0 a BusinessModelYou.com visibile nell'app | Tutte le etichette sono in italiano e in un footer o pagina 'Info' c'è l'attribuzione con link alla licenza. |
 | 12 | Esportazione PDF lineare (A4 verticale, un blocco dopo l'altro) | Clicca PDF lineare e salva come PDF: il documento è verticale, elenca i 9 blocchi in sequenza con titolo e contenuto, e il testo lungo continua sulle pagine successive. |
 | 13 | Avviso se il testo non entra nella griglia del PDF | Con un blocco di migliaia di parole, 'Esporta PDF' avvisa quale blocco verrebbe tagliato e propone il PDF lineare; 'Annulla' non stampa. |
+| 14 | Informazioni aggiuntive opzionali (domande guida e suggerimenti) nella vista d'insieme e nei PDF | Attiva 'Mostra informazioni': ogni cella della vista d'insieme mostra sotto il testo le domande guida e i suggerimenti; ricarica la pagina: l'interruttore resta com'era; Esporta PDF e PDF lineare le includono; spento, tutto torna come prima e il JSON esportato non contiene la preferenza. |
 
 ## Nice to have
 
