@@ -30,7 +30,12 @@ export type LoadResult =
 export function parseCanvas(raw: string): LoadResult {
   try {
     const data = JSON.parse(raw) as Partial<Canvas>
-    if (typeof data !== 'object' || data === null) return { ok: false, error: 'Formato non valido' }
+    if (typeof data !== 'object' || data === null || typeof data.blocks !== 'object' || data.blocks === null) {
+      return { ok: false, error: 'Il file non sembra un canvas' }
+    }
+    if (typeof data.version === 'number' && data.version > SCHEMA_VERSION) {
+      return { ok: false, error: 'Versione del file non supportata: aggiorna l’app' }
+    }
     const base = emptyCanvas()
     for (const id of Object.keys(base.blocks) as BlockId[]) {
       const v = data.blocks?.[id]
