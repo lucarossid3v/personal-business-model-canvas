@@ -4,3 +4,23 @@
 body {
   @apply bg-stone-50 text-stone-900 antialiased;
 }
+
+/* Vista d'insieme: sotto lg una colonna, da lg la disposizione del PDF originale. */
+.canvas-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .canvas-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: 1fr 1fr auto;
+    grid-template-areas:
+      'partners activities value relationships customers'
+      'partners resources value channels customers'
+      'costs costs costs revenue revenue';
+  }
+  .canvas-grid > * {
+    grid-area: var(--area);
+  }
+}
