@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Markdown from 'react-markdown'
 import type { BlockDef } from '../data/blocks'
+import { BlockInfo } from './BlockInfo'
 
 interface Props {
   block: BlockDef
@@ -19,24 +20,7 @@ export function BlockEditor({ block, value, onChange }: Props) {
         <p className="text-xs text-stone-400">{block.original}</p>
       </header>
 
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-stone-700">
-        <ul className="list-disc space-y-1 pl-5">
-          {block.guide.map((q) => <li key={q}>{q}</li>)}
-        </ul>
-        {block.hints && (
-          <div className="mt-3">
-            <p className="font-semibold">{block.hints.title}</p>
-            {block.hints.groups.map((g, gi) => (
-              <div key={gi} className="mt-1">
-                {g.label && <p className="font-medium text-stone-700">{g.label}</p>}
-                <ul className="list-disc pl-5 text-stone-600">
-                  {g.items.map((i) => <li key={i}>{i}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      <BlockInfo block={block} />
 
       <div>
         <div role="tablist" className="mb-2 flex gap-1">

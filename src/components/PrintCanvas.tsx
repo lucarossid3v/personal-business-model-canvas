@@ -2,6 +2,7 @@ import { useEffect, type MutableRefObject } from 'react'
 import Markdown from 'react-markdown'
 import { BLOCKS } from '../data/blocks'
 import type { Canvas } from '../lib/storage'
+import { PrintInfo } from './PrintInfo'
 
 const MAX_PT = 10
 const MIN_PT = 6
@@ -11,10 +12,11 @@ interface Props {
   canvas: Canvas
   /** Espone la misura sincrona: restituisce i titoli dei blocchi che non entrano nemmeno a MIN_PT. */
   fitRef: MutableRefObject<(() => string[]) | null>
+  showInfo: boolean
 }
 
 /** Foglio A4 orizzontale con la griglia a 9 blocchi. Sempre montato (fuori schermo) per poter misurare il testo. */
-export function PrintCanvas({ canvas, fitRef }: Props) {
+export function PrintCanvas({ canvas, fitRef, showInfo }: Props) {
   useEffect(() => {
     const fit = (): string[] => {
       const overflow: string[] = []
@@ -34,7 +36,7 @@ export function PrintCanvas({ canvas, fitRef }: Props) {
     fitRef.current = fit
     fit()
     return () => { fitRef.current = null }
-  }, [canvas.blocks, fitRef])
+  }, [canvas.blocks, fitRef, showInfo])
 
   return (
     <div className="print-sheet print-grid-sheet" aria-hidden="true">
@@ -48,6 +50,7 @@ export function PrintCanvas({ canvas, fitRef }: Props) {
             <h3>{b.title} <small>({b.subtitle})</small></h3>
             <div data-fit={b.id} className="print-md print-cell-body">
               <Markdown>{canvas.blocks[b.id]}</Markdown>
+              {showInfo && <PrintInfo block={b} />}
             </div>
           </section>
         ))}

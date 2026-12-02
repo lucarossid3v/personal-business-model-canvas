@@ -72,3 +72,22 @@ export function saveCanvas(canvas: Canvas): boolean {
     return false
   }
 }
+
+// Preferenza di vista (non fa parte del canvas né del JSON di export/import).
+const SHOW_INFO_KEY = 'pbmc:showInfo'
+
+export function loadShowInfo(): boolean {
+  try {
+    return localStorage.getItem(SHOW_INFO_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function saveShowInfo(value: boolean): void {
+  try {
+    localStorage.setItem(SHOW_INFO_KEY, value ? '1' : '0')
+  } catch {
+    /* preferenza non critica */
+  }
+}

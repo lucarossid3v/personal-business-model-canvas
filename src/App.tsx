@@ -7,7 +7,7 @@ import { PrintCanvas } from './components/PrintCanvas'
 import { PrintLinear } from './components/PrintLinear'
 import { BLOCKS, type BlockId } from './data/blocks'
 import { downloadCanvas, readCanvasFile } from './lib/io'
-import { emptyCanvas, loadCanvas, saveCanvas, type Canvas } from './lib/storage'
+import { emptyCanvas, loadCanvas, loadShowInfo, saveCanvas, saveShowInfo, type Canvas } from './lib/storage'
 
 type SaveState = 'saved' | 'error'
 type View = 'edit' | 'overview'
@@ -30,6 +30,7 @@ export default function App() {
   const fileInput = useRef<HTMLInputElement>(null)
   const fitRef = useRef<(() => string[]) | null>(null)
   const [printMode, setPrintMode] = useState<PrintMode>('grid')
+  const [showInfo, setShowInfo] = useState(loadShowInfo)
 
   // Autosave a ogni modifica (localStorage è sincrono: niente finestra di perdita al reload).
   useEffect(() => {
@@ -125,6 +126,14 @@ export default function App() {
           <button role="tab" aria-selected={view === 'edit'} onClick={() => setView('edit')} className={tabClass(view === 'edit')}>Compila</button>
           <button role="tab" aria-selected={view === 'overview'} onClick={() => setView('overview')} className={tabClass(view === 'overview')}>Vista d’insieme</button>
         </div>
+        <label className="flex items-center gap-1.5 text-sm text-stone-700" title="Vale per la vista d’insieme e per i PDF">
+          <input
+            type="checkbox"
+            checked={showInfo}
+            onChange={(e) => { setShowInfo(e.target.checked); saveShowInfo(e.target.checked) }}
+          />
+          Mostra informazioni
+        </label>
         <div className="ml-auto flex flex-wrap gap-1">
           <button onClick={() => downloadCanvas(canvas)} className={actionClass}>Esporta JSON</button>
           <button onClick={() => fileInput.current?.click()} className={actionClass}>Importa JSON</button>
@@ -203,7 +212,7 @@ export default function App() {
         </>
       ) : (
         <main className="flex-1">
-          <CanvasGrid canvas={canvas} onSelect={(i) => { setIndex(i); setView('edit') }} />
+          <CanvasGrid canvas={canvas} showInfo={showInfo} onSelect={(i) => { setIndex(i); setView('edit') }} />
         </main>
       )}
 
@@ -219,7 +228,7 @@ export default function App() {
               ? `Il canvas attuale verrà sostituito dal contenuto di «${pending.fileName}». L’operazione non si può annullare.`
               : pending.kind === 'reset'
                 ? 'Tutti i 9 blocchi e il nome verranno cancellati. L’operazione non si può annullare.'
-                : `Il testo di ${pending.titles.map((t) => `«${t}»`).join(', ')} non entra nella griglia e verrà tagliato nel PDF. Usa il PDF lineare o accorcia il testo.`
+                : `Il testo di ${pending.titles.map((t) => `«${t}»`).join(', ')} non entra nella griglia e verrà tagliato nel PDF. Usa il PDF lineare, accorcia il testo${showInfo ? ' oppure disattiva «Mostra informazioni»' : ''}.`
           }
           confirmLabel={pending.kind === 'import' ? 'Sostituisci' : pending.kind === 'reset' ? 'Azzera' : 'Stampa comunque'}
           onBackup={pending.kind === 'overflow' ? undefined : () => downloadCanvas(canvas, 'backup')}
@@ -237,8 +246,8 @@ export default function App() {
         I dati restano solo nel tuo browser.
       </footer>
     </div>
-    <PrintCanvas canvas={canvas} fitRef={fitRef} />
-    <PrintLinear canvas={canvas} />
+    <PrintCanvas canvas={canvas} fitRef={fitRef} showInfo={showInfo} />
+    <PrintLinear canvas={canvas} showInfo={showInfo} />
     </div>
   )
 }

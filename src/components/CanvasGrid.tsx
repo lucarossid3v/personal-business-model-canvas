@@ -2,13 +2,15 @@ import type { CSSProperties } from 'react'
 import Markdown from 'react-markdown'
 import { BLOCKS } from '../data/blocks'
 import type { Canvas } from '../lib/storage'
+import { BlockInfo } from './BlockInfo'
 
 interface Props {
   canvas: Canvas
   onSelect: (index: number) => void
+  showInfo: boolean
 }
 
-export function CanvasGrid({ canvas, onSelect }: Props) {
+export function CanvasGrid({ canvas, onSelect, showInfo }: Props) {
   return (
     <div className="canvas-grid">
       {BLOCKS.map((b, i) => {
@@ -27,6 +29,7 @@ export function CanvasGrid({ canvas, onSelect }: Props) {
             ) : (
               <p className="text-xs italic text-stone-400">Da compilare</p>
             )}
+            {showInfo && <BlockInfo block={b} compact />}
           </button>
         )
       })}
