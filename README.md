@@ -41,5 +41,5 @@ Si usa git flow: `main` è la produzione, il lavoro corrente è su `develop`, co
 
 ## Licenza e attribuzione
 
-- **Codice**: licenza [MIT](LICENSE).
+- **Codice**: licenza [MIT](LICENSE). I contenuti sono esclusi, vedi [NOTICE.md](NOTICE.md).
 - **Contenuti del canvas** (titoli, domande guida in `src/data/blocks.ts` e il PDF in `_refs/`): il Personal Business Model Canvas è di [BusinessModelYou.com](https://businessmodelyou.com), derivato dal Business Model Canvas di BusinessModelGeneration.com, ed è rilasciato con licenza [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Le traduzioni e gli adattamenti qui restano sotto la stessa licenza.
