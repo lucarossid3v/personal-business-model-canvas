@@ -29,10 +29,11 @@ Il proprietario e alcuni amici partecipanti a un corso interno; computer e telef
 | 9 | Azioni distruttive (azzera canvas, sovrascrittura da import) richiedono conferma | Clicca 'Nuovo canvas / Azzera': compare una conferma; senza confermare nulla viene cancellato. |
 | 10 | Layout responsivo per computer e telefono | A 375px di larghezza editor, navigazione e vista d'insieme restano usabili senza scroll orizzontale. |
 | 11 | Interfaccia e testi in italiano, con attribuzione CC BY-SA 3.0 a BusinessModelYou.com visibile nell'app | Tutte le etichette sono in italiano e in un footer o pagina 'Info' c'è l'attribuzione con link alla licenza. |
+| 12 | Esportazione PDF lineare (A4 verticale, un blocco dopo l'altro) | Clicca PDF lineare e salva come PDF: il documento è verticale, elenca i 9 blocchi in sequenza con titolo e contenuto, e il testo lungo continua sulle pagine successive. |
+| 13 | Avviso se il testo non entra nella griglia del PDF | Con un blocco di migliaia di parole, 'Esporta PDF' avvisa quale blocco verrebbe tagliato e propone il PDF lineare; 'Annulla' non stampa. |
 
 ## Nice to have
 
-- Esportazione PDF lineare (un blocco dopo l'altro) — dopo la fase 3
 - Tema scuro
 - Installabile e utilizzabile offline (PWA)
 - Esportazione in Markdown
@@ -73,7 +74,7 @@ Il proprietario e alcuni amici partecipanti a un corso interno; computer e telef
 |---|---|---|
 | 1 | Build con Vite + React + TypeScript; Tailwind CSS; npm come package manager. | med |
 | 2 | Il deploy su GitHub Pages usa un base path relativo al nome del repository (GitHub Actions o branch gh-pages). | low |
-| 3 | Il PDF si genera dal browser (stampa con CSS @media print e A4 orizzontale / libreria client-side), senza servizi esterni. | high |
+| 3 | Il PDF si genera dalla stampa del browser (CSS @media print, A4 orizzontale), senza servizi esterni. Confermato dall'utente. | low |
 | 4 | Il PDF riprende la griglia dell'originale ma non riproduce le illustrazioni. | med |
 | 5 | L'editor markdown è textarea con anteprima (scheda o affiancata), senza editor WYSIWYG. | med |
 | 6 | Il canvas ha un campo 'Nome' come nel PDF, salvato nel JSON. | low |

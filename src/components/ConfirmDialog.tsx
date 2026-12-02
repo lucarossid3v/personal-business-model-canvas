@@ -7,9 +7,10 @@ interface Props {
   onConfirm: () => void
   onCancel: () => void
   onBackup?: () => void
+  extra?: { label: string; onClick: () => void }
 }
 
-export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCancel, onBackup }: Props) {
+export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCancel, onBackup, extra }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -29,6 +30,11 @@ export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCance
         {onBackup && (
           <button onClick={onBackup} className="mr-auto rounded-md bg-stone-200 px-3 py-2 text-sm font-medium hover:bg-stone-300">
             Scarica prima un backup
+          </button>
+        )}
+        {extra && (
+          <button onClick={extra.onClick} className="rounded-md bg-stone-200 px-3 py-2 text-sm font-medium hover:bg-stone-300">
+            {extra.label}
           </button>
         )}
         <button autoFocus onClick={onCancel} className="rounded-md bg-stone-200 px-3 py-2 text-sm font-medium hover:bg-stone-300">
