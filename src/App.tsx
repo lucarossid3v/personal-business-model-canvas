@@ -6,9 +6,9 @@ import { loadCanvas, saveCanvas, type Canvas } from './lib/storage'
 type SaveState = 'saved' | 'error'
 
 export default function App() {
-  const initial = useRef(loadCanvas())
-  const [canvas, setCanvas] = useState<Canvas>(initial.current.canvas)
-  const [warning, setWarning] = useState(initial.current.warning)
+  const [initial] = useState(loadCanvas)
+  const [canvas, setCanvas] = useState<Canvas>(initial.canvas)
+  const [warning, setWarning] = useState(initial.warning)
   const [index, setIndex] = useState(0)
   const [saveState, setSaveState] = useState<SaveState>('saved')
   const dirty = useRef(false)
