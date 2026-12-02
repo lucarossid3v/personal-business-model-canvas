@@ -19,7 +19,7 @@ export function PrintLinear({ canvas }: { canvas: Canvas }) {
         </section>
       ))}
       <footer className="print-linear-foot">
-        Basato sul Personal Business Model Canvas di BusinessModelYou.com — licenza CC BY-SA 3.0
+        Basato sul Personal Business Model Canvas di BusinessModelYou.com — licenza CC BY-SA 3.0 — adattamento italiano di Luigi Centenaro e Beople, PersonalBizCanvas.it
       </footer>
     </div>
   )

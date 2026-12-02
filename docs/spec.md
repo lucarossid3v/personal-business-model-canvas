@@ -20,7 +20,7 @@ Il proprietario e alcuni amici partecipanti a un corso interno; computer e telef
 |---|---|---|
 | 1 | Compilazione guidata: i 9 blocchi sono mostrati uno dopo l'altro, uno alla volta, con navigazione avanti/indietro | Apri l'app: vedi il primo blocco; con 'Avanti' passi al blocco successivo fino al nono e con 'Indietro' torni indietro. |
 | 2 | Ogni blocco ha un editor markdown a testo libero con anteprima | Scrivi '**ciao**' e una lista nel blocco: l'anteprima mostra grassetto e lista. |
-| 3 | I testi guida del PDF originale (traduzione italiana) sono visibili in ogni blocco | Apri ciascuno dei 9 blocchi: sotto il titolo compaiono le domande guida del blocco. |
+| 3 | I testi guida del canvas (adattamento italiano ufficiale del .dotx) sono visibili in ogni blocco | Apri ciascuno dei 9 blocchi: sotto il titolo compaiono le domande guida del blocco. |
 | 4 | Vista d'insieme in griglia, simile al layout del PDF (5 colonne + 2 blocchi in basso) | Apri la vista d'insieme: vedi i 9 blocchi disposti come nel PDF con il testo compilato; clic su un blocco apre la sua modifica. |
 | 5 | Salvataggio automatico del canvas corrente in localStorage a ogni modifica, con indicatore 'Salvato' | Scrivi in un blocco, ricarica la pagina subito dopo: il testo c'è ancora e l'indicatore mostrava 'Salvato'. |
 | 6 | Esporta il canvas in JSON (file scaricabile con versione dello schema) | Clicca Esporta JSON: si scarica un .json che contiene i 9 blocchi, il nome e un campo versione. |
@@ -81,6 +81,6 @@ Il proprietario e alcuni amici partecipanti a un corso interno; computer e telef
 | 7 | Il JSON ha un campo versione dello schema per migrazioni future. | low |
 | 8 | Se localStorage è pieno o non disponibile, l'app mostra un avviso e invita a esportare il JSON. | low |
 | 9 | Nessun salvataggio per clic su 'Salva': l'autosave è l'unico meccanismo, con indicatore di stato. | med |
-| 10 | Testi guida: traduzione italiana delle domande del PDF, fornita da me e rivedibile. | low |
+| 10 | Testi, titoli e suggerimenti vengono dall'adattamento italiano ufficiale (.dotx), con attribuzione a Luigi Centenaro e Beople. | low |
 
 Reply yes to build, or tell me which line to change. Anything under Correct me is a guess, not a fact.

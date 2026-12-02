@@ -9,119 +9,126 @@ export type BlockId =
   | 'costs'
   | 'revenue'
 
+export interface HintGroup {
+  label?: string
+  items: string[]
+}
+
 export interface BlockDef {
   id: BlockId
   title: string
   subtitle: string
   original: string
   guide: string[]
-  hints?: { title: string; items: string[] }
+  hints?: { title: string; groups: HintGroup[] }
 }
 
-// Ordine di compilazione = ordine di lettura del canvas originale.
+// Testi: adattamento italiano ufficiale (Luigi Centenaro e Beople, PersonalBizCanvas.it),
+// da `_refs/Personal Business Model Canvas.dotx`. Ordine di compilazione = ordine di lettura del canvas.
 export const BLOCKS: BlockDef[] = [
   {
     id: 'partners',
     title: 'Chi ti aiuta',
-    subtitle: 'Partner chiave',
+    subtitle: 'Partner Chiave',
     original: 'Who Helps You (Key Partners)',
     guide: [
-      'Chi ti aiuta a fornire valore agli altri?',
-      'Chi ti sostiene in altri modi, e come?',
-      'Qualcuno ti fornisce risorse chiave o svolge attività chiave al posto tuo? Potrebbe farlo?',
+      'Chi ti aiuta a fornire valore per gli altri?',
+      'Chi ti supporta in altri modi e come?',
+      'Hai Partner che forniscono Risorse Chiave e svolgono Attività Chiave al tuo posto?',
+      'Potrebbero farlo?',
     ],
     hints: {
-      title: 'I partner chiave possono essere',
-      items: ['Amici', 'Familiari', 'Superiori', 'Risorse umane', 'Colleghi', 'Fornitori', 'Membri di associazioni professionali', 'Mentori o consulenti'],
+      title: 'I Partner Chiave potrebbero includere:',
+      groups: [{ items: ['Amici', 'Membri della famiglia', 'Supervisori', 'Personale delle risorse umane', 'Colleghi e collaboratori', 'Fornitori', 'Soci delle associazioni professionali', 'Mentori o consulenti, ecc.'] }],
     },
   },
   {
     id: 'activities',
     title: 'Cosa fai',
-    subtitle: 'Attività chiave',
+    subtitle: 'Attività Chiave',
     original: 'What You Do (Key Activities)',
     guide: [
-      'Elenca alcune attività critiche che svolgi ogni giorno al lavoro e che distinguono la tua occupazione dalle altre.',
-      'Quali di queste attività richiede la tua proposta di valore?',
-      'Quali attività richiedono i tuoi canali e le tue relazioni con i clienti?',
+      'Elenca diverse attività critiche che esegui al lavoro ogni giorno e che distinguono la tua professione dalle altre.',
+      'Quale di queste Attività Chiave richiede il tuo Valore Offerto?',
+      'Quali attività richiedono i tuoi Canali e le Relazioni con i Clienti?',
     ],
     hints: {
-      title: 'Raggruppa le attività in queste aree',
-      items: ['Fare (costruire, creare, risolvere, consegnare…)', 'Vendere (informare, persuadere, insegnare…)', 'Supportare (amministrare, calcolare, organizzare…)'],
+      title: 'Considera come le tue attività possono essere raggruppate nelle seguenti aree:',
+      groups: [{ items: ['Fare (costruire, creare, risolvere, offrire, ecc.)', 'Vendere (informare, persuadere, insegnare, ecc.)', 'Supportare (amministrare, calcolare, organizzare, ecc.)'] }],
     },
   },
   {
     id: 'resources',
-    title: 'Chi sei / cosa hai',
-    subtitle: 'Risorse chiave',
+    title: 'Chi sei e cosa hai',
+    subtitle: 'Risorse Chiave',
     original: 'Who You Are / What You Have (Key Resources)',
     guide: [
-      'Che cosa ti entusiasma di più del lavoro?',
-      'Ordina le tue preferenze: ti piace lavorare soprattutto con 1) persone, 2) informazioni/idee, 3) oggetti fisici/lavoro all’aperto?',
-      'Descrivi un paio di abilità (cose che ti riescono naturalmente) e alcune competenze (cose che hai imparato a fare).',
-      'Elenca altre risorse: rete personale, reputazione, esperienza, capacità fisiche…',
+      'Cosa ti entusiasma di più nel tuo lavoro?',
+      'Classifica le tue preferenze: ti piace avere a che fare principalmente con: 1) Persone 2) Informazioni / idee, o 3) cose ed oggetti / lavoro all’aperto?',
+      'Descrivi un paio di tuoi talenti (cose che fai naturalmente senza sforzo) e alcune tue capacità (cose che hai imparato a fare).',
+      'Elenca alcune delle tue altre risorse: rete personale, reputazione, esperienza, abilità manuali, ecc.',
     ],
   },
   {
     id: 'value',
-    title: 'Come aiuti',
-    subtitle: 'Valore offerto',
+    title: 'Come ti rendi utile',
+    subtitle: 'Valore Offerto',
     original: 'How You Help (Value Provided)',
     guide: [
-      'Quale valore offri ai clienti?',
-      'Quale problema risolvi o quale bisogno soddisfi?',
-      'Descrivi i benefici specifici di cui i clienti godono grazie a te.',
+      'Che valore porti ai Clienti?',
+      'Quale problema risolvi o bisogno soddisfi?',
+      'Descrivi i benefici specifici che i Clienti ottengono come risultato del tuo lavoro.',
     ],
     hints: {
-      title: 'Valuta se l’aiuto che dai',
-      items: ['Riduce il rischio', 'Abbassa i costi', 'Aumenta comodità o usabilità', 'Migliora le prestazioni', 'Aumenta il piacere d’uso', 'Soddisfa un bisogno sociale (marchio, status, approvazione…)', 'Soddisfa un bisogno emotivo'],
+      title: 'Considera se il tuo Valore Offerto:',
+      groups: [{ items: ['Riduce il rischio', 'Diminuisce i costi', 'Aumenta la convenienza o l’usabilità', 'Migliora le prestazioni', 'Aumenta il piacere o soddisfa i bisogni basilari', 'Soddisfa un bisogno sociale (marca, status, riconoscimento, ecc.)', 'Soddisfa un bisogno emotivo', 'Ecc.'] }],
     },
   },
   {
     id: 'relationships',
     title: 'Come interagisci',
-    subtitle: 'Relazioni con i clienti',
+    subtitle: 'Relazione con i Clienti',
     original: 'How You Interact (Customer Relationships)',
     guide: [
-      'Fase 5 del canale, il follow-up: come continui a supportare i clienti e ti assicuri che siano soddisfatti?',
-      'Che tipo di relazione si aspettano i clienti che instauri e mantieni con loro?',
-      'Descrivi i tipi di relazione che hai in atto ora.',
+      'Che tipo di rapporto i tuoi clienti si aspettano tu stabilisca e mantenga con loro?',
+      'Descrivi il tipo di relazione che hai ora.',
     ],
     hints: {
-      title: 'Esempi',
-      items: ['Assistenza personale di persona', 'Aiuto a distanza (telefono, e-mail, chat, Skype…)', 'Colleghi o comunità di utenti', 'Co-creazione', 'Self-service o servizi automatizzati'],
+      title: 'Alcuni esempi potrebbero includere:',
+      groups: [{ items: ['Assistenza personale', 'Assistenza personale dedicata', 'Assistenza remota via e-mail, Skype, ecc.', 'Collega o comunità di utenti', 'Co-creazione', 'Self-service o servizi automatizzati', 'Ecc.'] }],
     },
   },
   {
     id: 'channels',
-    title: 'Come ti conoscono / come consegni',
+    title: 'Come ti fai conoscere e come porti valore',
     subtitle: 'Canali',
     original: 'How They Know You / How You Deliver (Channels)',
     guide: [
-      'Attraverso quali canali i clienti vogliono essere raggiunti?',
-      'Come li raggiungi ora?',
-      'Quali canali funzionano meglio?',
+      'Attraverso quali Canali i tuoi Clienti preferiscono essere raggiunti?',
+      'Come li stai raggiungendo adesso?',
+      'Quali Canali funzionano meglio?',
     ],
     hints: {
-      title: 'Fasi del canale',
-      items: [
-        '1. Consapevolezza: come ti scoprono i potenziali clienti?',
-        '2. Valutazione: come li aiuti a valutare il tuo valore?',
-        '3. Acquisto: come ti assumono o comprano i tuoi servizi?',
-        '4. Consegna: come consegni il valore ai clienti?',
-      ],
+      title: 'Fasi dei Canali:',
+      groups: [{ items: [
+        'Consapevolezza: Come ti trovano i potenziali Clienti?',
+        'Valutazione: Come aiuti i potenziali Clienti a valutare i tuoi servizi?',
+        'Acquisto: Come i nuovi Clienti ti assumono o acquistano i tuoi servizi?',
+        'Consegna: Come porti il Valore ai Clienti?',
+        'Post-vendita: Come continui a supportare i clienti e ad assicurarti che siano soddisfatti?',
+      ] }],
     },
   },
   {
     id: 'customers',
-    title: 'Chi aiuti',
+    title: 'A chi sei utile',
     subtitle: 'Clienti',
     original: 'Who You Help (Customers)',
     guide: [
       'Per chi crei valore?',
-      'Chi è il tuo cliente più importante?',
-      'Chi dipende dal tuo lavoro per svolgere i propri compiti?',
-      'Chi sono i clienti dei tuoi clienti?',
+      'Chi è il tuo Cliente più importante?',
+      'Chi dipende da te per poter fare il suo lavoro?',
+      'Chi sono i Clienti dei tuoi Clienti?',
     ],
   },
   {
@@ -130,15 +137,15 @@ export const BLOCKS: BlockDef[] = [
     subtitle: 'Costi',
     original: 'What You Give (Costs)',
     guide: [
-      'Cosa dai al tuo lavoro (tempo, energia…)?',
-      'A cosa rinunci per lavorare (tempo familiare o personale…)?',
-      'Quali attività chiave sono le più “costose” (logoranti, stressanti…)?',
+      'Che cosa dai al tuo lavoro (tempo, energia, ecc.)?',
+      'A cosa rinunci per il lavoro (tempo familiare o personale, ecc.)?',
+      'Quali Attività chiave sono più “costose” (prosciuganti, stressanti, ecc.)?',
     ],
     hints: {
-      title: 'Elenca costi morbidi e costi concreti',
-      items: [
-        'Morbidi: stress o insoddisfazione; mancanza di crescita personale o professionale; scarso riconoscimento o contributo sociale; poca flessibilità, aspettative eccessive di disponibilità',
-        'Concreti: eccessivi impegni di tempo o di viaggio; spese di spostamento non rimborsate; formazione, istruzione, strumenti o materiali non rimborsati',
+      title: 'Elenca i costi diretti e indiretti associati al tuo lavoro:',
+      groups: [
+        { label: 'Costi immateriali', items: ['Stress o insoddisfazione', 'Mancanza di opportunità di crescita personale o professionale', 'Basso riconoscimento, contributi sociali', 'Ecc.'] },
+        { label: 'Costi materiali', items: ['Tempo o impegni di viaggio eccessivi', 'Pendolarismo o spese di viaggio non rimborsate', 'Formazione auto-finanziata, istruzione, attrezzature, materiali, o altri costi', 'Ecc.'] },
       ],
     },
   },
@@ -148,16 +155,16 @@ export const BLOCKS: BlockDef[] = [
     subtitle: 'Ricavi e benefici',
     original: 'What You Get (Revenue and Benefits)',
     guide: [
-      'Per quale valore i tuoi clienti sono davvero disposti a pagare?',
-      'Per cosa pagano ora?',
-      'Come pagano ora?',
-      'Come preferirebbero pagare?',
+      'Per quale Valore i tuoi Clienti sono veramente disposti a pagare?',
+      'Per che cosa pagano adesso?',
+      'Come pagano adesso?',
+      'Come potrebbero preferire pagare?',
     ],
     hints: {
-      title: 'Descrivi le tue ricompense',
-      items: [
-        'Benefici concreti: stipendio, compensi, assicurazione sanitaria, pensione, stock option o partecipazione agli utili, sostegno a studio, trasporti o cura dei figli',
-        'Benefici morbidi: soddisfazione e piacere, crescita professionale, riconoscimento, senso di comunità, contributo sociale, orari e condizioni flessibili',
+      title: 'Descrivi ricavi e benefici:',
+      groups: [
+        { label: 'Quelli materiali potrebbero includere:', items: ['Salari', 'Stipendi o compensi professionali', 'Pagamenti in natura o scambi di merce o servizi', 'Assicurazioni sanitarie', 'Contributi previdenziali', 'Stock option o partecipazione agli utili', 'Supporto allo studio', 'Ecc.'] },
+        { label: 'Quelli personali potrebbero includere:', items: ['Soddisfazione, piacere', 'Sviluppo professionale', 'Riconoscimento', 'Contributo alla società', 'Orari o condizioni flessibili', 'Ecc.'] },
       ],
     },
   },
