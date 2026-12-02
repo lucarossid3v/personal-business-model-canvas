@@ -1,14 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { BlockEditor } from './components/BlockEditor'
 import { CanvasGrid } from './components/CanvasGrid'
 import { ConfirmDialog } from './components/ConfirmDialog'
+import { PrintCanvas } from './components/PrintCanvas'
+import { PrintLinear } from './components/PrintLinear'
 import { BLOCKS, type BlockId } from './data/blocks'
 import { downloadCanvas, readCanvasFile } from './lib/io'
 import { emptyCanvas, loadCanvas, saveCanvas, type Canvas } from './lib/storage'
 
 type SaveState = 'saved' | 'error'
 type View = 'edit' | 'overview'
-type Pending = { kind: 'import'; canvas: Canvas; fileName: string } | { kind: 'reset' }
+type PrintMode = 'grid' | 'linear'
+type Pending =
+  | { kind: 'import'; canvas: Canvas; fileName: string }
+  | { kind: 'reset' }
+  | { kind: 'overflow'; titles: string[] }
 
 export default function App() {
   const [initial] = useState(loadCanvas)
@@ -21,6 +28,8 @@ export default function App() {
   const [saveState, setSaveState] = useState<SaveState>('saved')
   const dirty = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
+  const fitRef = useRef<(() => string[]) | null>(null)
+  const [printMode, setPrintMode] = useState<PrintMode>('grid')
 
   // Autosave a ogni modifica (localStorage è sincrono: niente finestra di perdita al reload).
   useEffect(() => {
@@ -51,8 +60,27 @@ export default function App() {
     setPending({ kind: 'import', canvas: res.canvas, fileName: file.name })
   }
 
+  /** Imposta il foglio da stampare e apre la stampa del browser ("Salva come PDF"). */
+  function print(mode: PrintMode) {
+    flushSync(() => {
+      setPrintMode(mode)
+      setPending(undefined)
+    })
+    window.print()
+  }
+
+  function exportGridPdf() {
+    const overflow = fitRef.current?.() ?? []
+    if (overflow.length > 0) setPending({ kind: 'overflow', titles: overflow })
+    else print('grid')
+  }
+
   function confirmPending() {
     if (!pending) return
+    if (pending.kind === 'overflow') {
+      print('grid')
+      return
+    }
     if (pending.kind === 'import') {
       update(() => pending.canvas)
       setNotice('Canvas importato')
@@ -72,7 +100,8 @@ export default function App() {
   const actionClass = 'rounded-md bg-stone-200 px-3 py-1.5 text-sm font-medium hover:bg-stone-300'
 
   return (
-    <div className={`mx-auto flex min-h-screen flex-col gap-6 px-4 py-6 ${view === 'overview' ? 'max-w-7xl' : 'max-w-3xl'}`}>
+    <div data-print={printMode}>
+    <div className={`app-ui mx-auto flex min-h-screen flex-col gap-6 px-4 py-6 ${view === 'overview' ? 'max-w-7xl' : 'max-w-3xl'}`}>
       <header className="flex flex-wrap items-end gap-3">
         <div className="min-w-48 flex-1">
           <h1 className="text-sm font-semibold uppercase tracking-wide text-stone-500">Personal Business Model Canvas</h1>
@@ -99,6 +128,8 @@ export default function App() {
         <div className="ml-auto flex flex-wrap gap-1">
           <button onClick={() => downloadCanvas(canvas)} className={actionClass}>Esporta JSON</button>
           <button onClick={() => fileInput.current?.click()} className={actionClass}>Importa JSON</button>
+          <button onClick={exportGridPdf} title="Nella finestra di stampa scegli «Salva come PDF»" className={actionClass}>Esporta PDF</button>
+          <button onClick={() => print('linear')} title="Nella finestra di stampa scegli «Salva come PDF»" className={actionClass}>PDF lineare</button>
           <button onClick={() => setPending({ kind: 'reset' })} className={`${actionClass} text-red-700`}>Azzera</button>
           <input
             ref={fileInput}
@@ -178,14 +209,21 @@ export default function App() {
 
       {pending && (
         <ConfirmDialog
-          title={pending.kind === 'import' ? 'Sostituire il canvas attuale?' : 'Azzerare il canvas?'}
+          title={
+            pending.kind === 'import' ? 'Sostituire il canvas attuale?'
+              : pending.kind === 'reset' ? 'Azzerare il canvas?'
+                : 'Testo troppo lungo per la griglia'
+          }
           message={
             pending.kind === 'import'
               ? `Il canvas attuale verrà sostituito dal contenuto di «${pending.fileName}». L’operazione non si può annullare.`
-              : 'Tutti i 9 blocchi e il nome verranno cancellati. L’operazione non si può annullare.'
+              : pending.kind === 'reset'
+                ? 'Tutti i 9 blocchi e il nome verranno cancellati. L’operazione non si può annullare.'
+                : `Il testo di ${pending.titles.map((t) => `«${t}»`).join(', ')} non entra nella griglia e verrà tagliato nel PDF. Usa il PDF lineare o accorcia il testo.`
           }
-          confirmLabel={pending.kind === 'import' ? 'Sostituisci' : 'Azzera'}
-          onBackup={() => downloadCanvas(canvas, 'backup')}
+          confirmLabel={pending.kind === 'import' ? 'Sostituisci' : pending.kind === 'reset' ? 'Azzera' : 'Stampa comunque'}
+          onBackup={pending.kind === 'overflow' ? undefined : () => downloadCanvas(canvas, 'backup')}
+          extra={pending.kind === 'overflow' ? { label: 'PDF lineare', onClick: () => print('linear') } : undefined}
           onConfirm={confirmPending}
           onCancel={() => setPending(undefined)}
         />
@@ -197,6 +235,9 @@ export default function App() {
         <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
         I dati restano solo nel tuo browser.
       </footer>
+    </div>
+    <PrintCanvas canvas={canvas} fitRef={fitRef} />
+    <PrintLinear canvas={canvas} />
     </div>
   )
 }

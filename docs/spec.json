@@ -50,10 +50,17 @@
   {
    "item": "Interfaccia e testi in italiano, con attribuzione CC BY-SA 3.0 a BusinessModelYou.com visibile nell'app",
    "accept": "Tutte le etichette sono in italiano e in un footer o pagina 'Info' c'è l'attribuzione con link alla licenza."
+  },
+  {
+   "item": "Esportazione PDF lineare (A4 verticale, un blocco dopo l'altro)",
+   "accept": "Clicca PDF lineare e salva come PDF: il documento è verticale, elenca i 9 blocchi in sequenza con titolo e contenuto, e il testo lungo continua sulle pagine successive."
+  },
+  {
+   "item": "Avviso se il testo non entra nella griglia del PDF",
+   "accept": "Con un blocco di migliaia di parole, 'Esporta PDF' avvisa quale blocco verrebbe tagliato e propone il PDF lineare; 'Annulla' non stampa."
   }
  ],
  "nice_to_have": [
-  "Esportazione PDF lineare (un blocco dopo l'altro) — dopo la fase 3",
   "Tema scuro",
   "Installabile e utilizzabile offline (PWA)",
   "Esportazione in Markdown"
@@ -85,9 +92,9 @@
    "risk": "low"
   },
   {
-   "text": "Il PDF si genera dal browser (stampa con CSS @media print e A4 orizzontale / libreria client-side), senza servizi esterni.",
+   "text": "Il PDF si genera dalla stampa del browser (CSS @media print, A4 orizzontale), senza servizi esterni. Confermato dall'utente.",
    "from": "u-format",
-   "risk": "high"
+   "risk": "low"
   },
   {
    "text": "Il PDF riprende la griglia dell'originale ma non riproduce le illustrazioni.",

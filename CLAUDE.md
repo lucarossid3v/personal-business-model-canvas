@@ -12,6 +12,7 @@ Spec e test di accettazione: `docs/spec.md` (fonte: `docs/spec.json`). Sviluppo 
 
 - `npm run dev` / `npm run build` (tsc + vite) / `npm run lint` (oxlint)
 - I testi guida dei blocchi vivono in `src/data/blocks.ts` (traduzione italiana del PDF).
+- Export PDF = stampa CSS del browser: i fogli `PrintCanvas`/`PrintLinear` sono sempre montati fuori schermo per misurare il testo (font adattato 10→6pt per cella). Se cambi la struttura delle celle, ricontrolla l'adattamento e l'avviso di trabocco in `App.tsx`.
 - Mai perdere il lavoro dell'utente: azioni distruttive (azzera, import che sovrascrive) vanno sempre confermate.
 
 ## Canvas: i 9 blocchi
