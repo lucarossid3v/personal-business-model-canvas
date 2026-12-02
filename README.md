@@ -8,6 +8,7 @@ Web app interattiva in italiano per compilare il proprio **Personal Business Mod
 
 - Compilazione guidata dei 9 blocchi, con domande guida e editor Markdown con anteprima.
 - Vista d'insieme a griglia, con la disposizione del canvas originale.
+- "Mostra informazioni" aggiunge a ogni blocco della vista d'insieme (e ai PDF) le domande guida e i suggerimenti, per una panoramica più completa.
 - Salvataggio automatico nel browser a ogni modifica.
 - Esporta e importa il canvas in JSON. L'import chiede conferma prima di sostituire il canvas e offre un backup.
 - Esporta in PDF: a griglia (A4 orizzontale) oppure lineare (A4 verticale, un blocco dopo l'altro).

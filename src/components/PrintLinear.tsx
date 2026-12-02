@@ -1,9 +1,10 @@
 import Markdown from 'react-markdown'
 import { BLOCKS } from '../data/blocks'
 import type { Canvas } from '../lib/storage'
+import { PrintInfo } from './PrintInfo'
 
 /** Documento A4 verticale: un blocco dopo l'altro, su quante pagine servono. */
-export function PrintLinear({ canvas }: { canvas: Canvas }) {
+export function PrintLinear({ canvas, showInfo }: { canvas: Canvas; showInfo: boolean }) {
   return (
     <div className="print-sheet print-linear-sheet" aria-hidden="true">
       <h1>Personal Business Model Canvas</h1>
@@ -16,6 +17,7 @@ export function PrintLinear({ canvas }: { canvas: Canvas }) {
           ) : (
             <p className="print-empty">—</p>
           )}
+          {showInfo && <PrintInfo block={b} />}
         </section>
       ))}
       <footer className="print-linear-foot">

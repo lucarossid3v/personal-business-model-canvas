@@ -58,6 +58,10 @@
   {
    "item": "Avviso se il testo non entra nella griglia del PDF",
    "accept": "Con un blocco di migliaia di parole, 'Esporta PDF' avvisa quale blocco verrebbe tagliato e propone il PDF lineare; 'Annulla' non stampa."
+  },
+  {
+   "item": "Informazioni aggiuntive opzionali (domande guida e suggerimenti) nella vista d'insieme e nei PDF",
+   "accept": "Attiva 'Mostra informazioni': ogni cella della vista d'insieme mostra sotto il testo le domande guida e i suggerimenti; ricarica la pagina: l'interruttore resta com'era; Esporta PDF e PDF lineare le includono; spento, tutto torna come prima e il JSON esportato non contiene la preferenza."
   }
  ],
  "nice_to_have": [
