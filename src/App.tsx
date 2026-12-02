@@ -233,6 +233,7 @@ export default function App() {
         Basato sul Personal Business Model Canvas di{' '}
         <a className="underline" href="https://businessmodelyou.com">BusinessModelYou.com</a>, licenza{' '}
         <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+        Adattamento italiano di Luigi Centenaro e Beople (<a className="underline" href="https://personalbizcanvas.it">PersonalBizCanvas.it</a>).
         I dati restano solo nel tuo browser.
       </footer>
     </div>

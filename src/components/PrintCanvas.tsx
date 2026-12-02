@@ -53,7 +53,7 @@ export function PrintCanvas({ canvas, fitRef }: Props) {
         ))}
       </div>
       <footer className="print-foot">
-        Basato sul Personal Business Model Canvas di BusinessModelYou.com — licenza CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0/)
+        Basato sul Personal Business Model Canvas di BusinessModelYou.com — licenza CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0/) — adattamento italiano di Luigi Centenaro e Beople, PersonalBizCanvas.it
       </footer>
     </div>
   )

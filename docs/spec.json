@@ -16,7 +16,7 @@
    "accept": "Scrivi '**ciao**' e una lista nel blocco: l'anteprima mostra grassetto e lista."
   },
   {
-   "item": "I testi guida del PDF originale (traduzione italiana) sono visibili in ogni blocco",
+   "item": "I testi guida del canvas (adattamento italiano ufficiale del .dotx) sono visibili in ogni blocco",
    "accept": "Apri ciascuno dei 9 blocchi: sotto il titolo compaiono le domande guida del blocco."
   },
   {
@@ -127,8 +127,8 @@
    "risk": "med"
   },
   {
-   "text": "Testi guida: traduzione italiana delle domande del PDF, fornita da me e rivedibile.",
-   "from": "inferred",
+   "text": "Testi, titoli e suggerimenti vengono dall'adattamento italiano ufficiale (.dotx), con attribuzione a Luigi Centenaro e Beople.",
+   "from": "utente",
    "risk": "low"
   }
  ],

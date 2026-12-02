@@ -26,9 +26,14 @@ export function BlockEditor({ block, value, onChange }: Props) {
         {block.hints && (
           <div className="mt-3">
             <p className="font-semibold">{block.hints.title}</p>
-            <ul className="list-disc pl-5 text-stone-600">
-              {block.hints.items.map((i) => <li key={i}>{i}</li>)}
-            </ul>
+            {block.hints.groups.map((g, gi) => (
+              <div key={gi} className="mt-1">
+                {g.label && <p className="font-medium text-stone-700">{g.label}</p>}
+                <ul className="list-disc pl-5 text-stone-600">
+                  {g.items.map((i) => <li key={i}>{i}</li>)}
+                </ul>
+              </div>
+            ))}
           </div>
         )}
       </div>
