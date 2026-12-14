@@ -57,7 +57,7 @@
   },
   {
    "item": "Avviso se il testo non entra nella griglia del PDF",
-   "accept": "Con un blocco di migliaia di parole, 'Esporta PDF' avvisa quale blocco verrebbe tagliato e propone il PDF lineare; 'Annulla' non stampa."
+   "accept": "Se il testo non entra a dimensione normale, 'Esporta PDF' propone 'Stampa con testo ridotto' o il PDF lineare. Con un blocco di migliaia di parole avvisa quale blocco verrebbe tagliato anche in versione ridotta. 'Annulla' non stampa."
   },
   {
    "item": "Informazioni aggiuntive opzionali (domande guida e suggerimenti) nella vista d'insieme e nei PDF",

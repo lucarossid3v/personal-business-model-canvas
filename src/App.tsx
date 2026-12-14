@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { BlockEditor } from './components/BlockEditor'
 import { CanvasGrid } from './components/CanvasGrid'
 import { ConfirmDialog } from './components/ConfirmDialog'
-import { PrintCanvas } from './components/PrintCanvas'
+import { PrintCanvas, type Density } from './components/PrintCanvas'
 import { PrintLinear } from './components/PrintLinear'
 import { BLOCKS, type BlockId } from './data/blocks'
 import { downloadCanvas, readCanvasFile } from './lib/io'
@@ -15,7 +15,7 @@ type PrintMode = 'grid' | 'linear'
 type Pending =
   | { kind: 'import'; canvas: Canvas; fileName: string }
   | { kind: 'reset' }
-  | { kind: 'overflow'; titles: string[] }
+  | { kind: 'overflow'; titles: string[]; stillTooLong: string[] }
 
 export default function App() {
   const [initial] = useState(loadCanvas)
@@ -28,7 +28,7 @@ export default function App() {
   const [saveState, setSaveState] = useState<SaveState>('saved')
   const dirty = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
-  const fitRef = useRef<(() => string[]) | null>(null)
+  const fitRef = useRef<((density: Density) => string[]) | null>(null)
   const [printMode, setPrintMode] = useState<PrintMode>('grid')
   const [showInfo, setShowInfo] = useState(loadShowInfo)
 
@@ -71,10 +71,21 @@ export default function App() {
   }
 
   function exportGridPdf() {
-    const overflow = fitRef.current?.() ?? []
-    if (overflow.length > 0) setPending({ kind: 'overflow', titles: overflow })
-    else print('grid')
+    const titles = fitRef.current?.('normal') ?? []
+    if (titles.length === 0) {
+      print('grid')
+      return
+    }
+    // Il foglio resta impaginato in versione ridotta, pronto se l'utente la sceglie.
+    setPending({ kind: 'overflow', titles, stillTooLong: fitRef.current?.('compact') ?? [] })
   }
+
+  function cancelPending() {
+    if (pending?.kind === 'overflow') fitRef.current?.('normal')
+    setPending(undefined)
+  }
+
+  const quoted = (titles: string[]) => titles.map((t) => `«${t}»`).join(', ')
 
   function confirmPending() {
     if (!pending) return
@@ -228,13 +239,16 @@ export default function App() {
               ? `Il canvas attuale verrà sostituito dal contenuto di «${pending.fileName}». L’operazione non si può annullare.`
               : pending.kind === 'reset'
                 ? 'Tutti i 9 blocchi e il nome verranno cancellati. L’operazione non si può annullare.'
-                : `Il testo di ${pending.titles.map((t) => `«${t}»`).join(', ')} non entra nella griglia e verrà tagliato nel PDF. Usa il PDF lineare, accorcia il testo${showInfo ? ' oppure disattiva «Mostra informazioni»' : ''}.`
+                : pending.stillTooLong.length === 0
+                  ? `Il testo di ${quoted(pending.titles)} non entra nella griglia con la dimensione normale. Puoi stampare la griglia con testo ridotto oppure usare il PDF lineare.`
+                  : `Anche con testo ridotto, ${quoted(pending.stillTooLong)} verrebbe tagliato nel PDF. Usa il PDF lineare, accorcia il testo${showInfo ? ' oppure disattiva «Mostra informazioni»' : ''}.`
           }
-          confirmLabel={pending.kind === 'import' ? 'Sostituisci' : pending.kind === 'reset' ? 'Azzera' : 'Stampa comunque'}
+          confirmLabel={pending.kind === 'import' ? 'Sostituisci' : pending.kind === 'reset' ? 'Azzera' : pending.stillTooLong.length === 0 ? 'Stampa con testo ridotto' : 'Stampa ridotta comunque'}
+          tone={pending.kind === 'overflow' && pending.stillTooLong.length === 0 ? 'neutral' : 'danger'}
           onBackup={pending.kind === 'overflow' ? undefined : () => downloadCanvas(canvas, 'backup')}
           extra={pending.kind === 'overflow' ? { label: 'PDF lineare', onClick: () => print('linear') } : undefined}
           onConfirm={confirmPending}
-          onCancel={() => setPending(undefined)}
+          onCancel={cancelPending}
         />
       )}
 
